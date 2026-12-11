@@ -17,11 +17,11 @@ export function CounterDisplay() {
     <div className="neo-card p-6 md:p-8">
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-3">
-          <div className="grid size-11 place-items-center rounded-xl bg-[var(--primary)] text-[#0b100c]">
+          <div className="grid size-11 place-items-center rounded-xl bg-[var(--primary)] text-on-primary">
             <TrendingUp className="size-5" />
           </div>
           <div>
-            <h3 className="text-xl font-bold text-white">Counter</h3>
+            <h3 className="text-xl font-bold text-foreground">Counter</h3>
             <p className="text-sm text-[var(--muted)]">Live value on Arc Testnet</p>
           </div>
         </div>
@@ -40,9 +40,9 @@ export function CounterDisplay() {
         </div>
       ) : (
         <div className="text-center">
-          <div className="mb-2 text-6xl font-bold text-white md:text-8xl">
+          <div className="mb-2 text-6xl font-bold text-foreground md:text-8xl">
             {isLoading ? (
-              <span className="text-white/30">...</span>
+              <span className="text-muted">...</span>
             ) : (
               count?.toLocaleString() ?? "0"
             )}

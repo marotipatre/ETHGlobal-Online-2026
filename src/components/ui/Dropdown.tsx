@@ -54,10 +54,10 @@ export function Dropdown({
     }, [isOpen]);
 
     const variants = {
-        primary: "bg-[var(--primary)] text-black hover:bg-[#FFC9C9]",
-        secondary: "bg-[var(--secondary)] text-black hover:bg-[#D0FAFF]",
-        accent: "bg-[var(--accent)] text-black hover:bg-[#FEFFD6]",
-        tertiary: "bg-[var(--tertiary)] text-black hover:bg-[#DCD6FF]",
+        primary: "bg-[var(--primary)] text-on-primary hover:bg-[var(--primary-strong)]",
+        secondary: "bg-[var(--secondary)] text-on-primary hover:bg-secondary/90",
+        accent: "bg-accent text-foreground hover:bg-accent/75",
+        tertiary: "bg-[var(--tertiary)] text-on-primary hover:bg-tertiary/90",
     };
 
     const handleSelect = (optionValue: string) => {
@@ -71,10 +71,11 @@ export function Dropdown({
                 type="button"
                 onClick={() => !disabled && setIsOpen(!isOpen)}
                 disabled={disabled}
+                aria-expanded={isOpen}
                 className={twMerge(
-                    "w-full inline-flex items-center justify-between gap-2 px-4 py-3 text-sm font-bold border-2 border-black rounded-xl shadow-[4px_4px_0px_0px_#000] transition-all disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer",
+                    "w-full inline-flex items-center justify-between gap-2 px-4 py-3 text-sm font-bold border border-transparent rounded-xl disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer",
                     variants[variant],
-                    isOpen && "shadow-[2px_2px_0px_0px_#000] translate-x-[2px] translate-y-[2px]"
+                    isOpen && "ring-2 ring-primary/30"
                 )}
             >
                 <span className="flex items-center gap-2">
@@ -90,17 +91,17 @@ export function Dropdown({
             </button>
 
             {isOpen && (
-                <div className="absolute z-50 w-full mt-2 bg-white border-2 border-black rounded-xl shadow-[6px_6px_0px_0px_#000] overflow-hidden">
+                <div className="absolute z-50 w-full mt-2 bg-card-bg border border-card-border rounded-xl shadow-lg overflow-hidden">
                     <div className="max-h-60 overflow-auto">
                         {options.map((option) => (
                             <div
                                 key={option.value}
                                 onClick={() => handleSelect(option.value)}
                                 className={twMerge(
-                                    "w-full text-left px-4 py-3 text-sm font-medium border-b-2 border-black last:border-b-0 flex items-center gap-2 transition-colors cursor-pointer",
+                                    "w-full text-left px-4 py-3 text-sm font-medium border-b border-card-border last:border-b-0 flex items-center gap-2 transition-colors cursor-pointer",
                                     value === option.value
                                         ? variants[variant]
-                                        : "bg-white text-black hover:bg-gray-100"
+                                        : "bg-card-bg text-foreground hover:bg-primary/5"
                                 )}
                             >
                                 {option.icon}

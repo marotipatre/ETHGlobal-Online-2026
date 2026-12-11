@@ -7,7 +7,7 @@ export default function BasicTestingPage() {
       <p className="text-xs font-bold tracking-[.14em] text-[var(--primary)]">
         BASIC TESTING
       </p>
-      <h1 className="mt-4 text-5xl font-bold text-white md:text-6xl">
+      <h1 className="mt-4 text-5xl font-bold text-foreground md:text-6xl">
         The primitives behind the vault.
       </h1>
       <p className="mt-5 max-w-2xl text-lg text-[var(--muted)]">
@@ -21,7 +21,7 @@ export default function BasicTestingPage() {
           className="remit-card group p-7 hover:border-[var(--primary)]"
         >
           <Plus className="size-7 text-[var(--primary)]" />
-          <h2 className="mt-9 text-2xl font-bold text-white">Counter</h2>
+          <h2 className="mt-9 text-2xl font-bold text-foreground">Counter</h2>
           <p className="mt-3 text-[var(--muted)]">
             The smallest possible intent: increment Arc state from a
             source-chain wallet.
@@ -36,7 +36,7 @@ export default function BasicTestingPage() {
           className="remit-card group p-7 hover:border-[var(--primary)]"
         >
           <CheckSquare2 className="size-7 text-[var(--primary)]" />
-          <h2 className="mt-9 text-2xl font-bold text-white">Todo</h2>
+          <h2 className="mt-9 text-2xl font-bold text-foreground">Todo</h2>
           <p className="mt-3 text-[var(--muted)]">
             Structured calldata for add, toggle, and delete actions on Arc.
           </p>

@@ -26,8 +26,8 @@ export function CctpBridgePanel() {
     <div className="neo-card overflow-hidden">
       <div className="border-b border-[var(--line)] bg-[var(--primary)]/5 px-6 py-4">
         <div className="flex items-center gap-2">
-          <span className="rounded-full bg-[var(--primary)] px-2 py-0.5 text-[10px] font-bold text-black">CIRCLE CCTP</span>
-          <p className="text-sm font-bold text-white">Bridge USDC to Arc via CCTP</p>
+          <span className="rounded-full bg-[var(--primary)] px-2 py-0.5 text-[10px] font-bold text-on-primary">CIRCLE CCTP</span>
+          <p className="text-sm font-bold text-foreground">Bridge USDC to Arc via CCTP</p>
         </div>
         <p className="mt-1 text-xs text-[var(--muted)]">
           Burns real USDC on Base Sepolia using Circle&apos;s Cross-Chain Transfer Protocol. Circle&apos;s attestation service mints it natively on Arc — no wrapped tokens.
@@ -36,7 +36,7 @@ export function CctpBridgePanel() {
 
       <div className="p-6">
         {!supported ? (
-          <div className="rounded-xl border border-yellow-300/30 bg-yellow-300/10 p-4 text-sm text-yellow-200">
+          <div className="rounded-xl border status-pending p-4 text-sm">
             CCTP is available on <strong>Base Sepolia</strong> and <strong>Sepolia</strong>.
             Switch to one of those networks to bridge USDC directly to Arc.
             {chainId !== baseSepolia.id && (
@@ -46,11 +46,11 @@ export function CctpBridgePanel() {
         ) : (
           <>
             <div className="mb-5 grid grid-cols-2 gap-3">
-              <div className="rounded-xl border border-[var(--line)] bg-black/20 p-3">
+              <div className="rounded-xl border border-[var(--line)] bg-inset p-3">
                 <p className="text-xs text-[var(--muted)]">Your USDC balance</p>
-                <p className="mt-1 font-bold text-white">${usdcBalanceFormatted}</p>
+                <p className="mt-1 font-bold text-foreground">${usdcBalanceFormatted}</p>
               </div>
-              <div className="rounded-xl border border-[var(--line)] bg-black/20 p-3">
+              <div className="rounded-xl border border-[var(--line)] bg-inset p-3">
                 <p className="text-xs text-[var(--muted)]">Destination</p>
                 <p className="mt-1 font-bold text-[var(--primary)]">Arc Vault</p>
               </div>
@@ -70,8 +70,8 @@ export function CctpBridgePanel() {
             </label>
 
             {/* Flow visual */}
-            <div className="my-5 flex items-center justify-between gap-2 rounded-xl border border-[var(--line)] bg-black/20 px-4 py-3 text-xs font-semibold">
-              <span className="text-blue-300">Base Sepolia USDC</span>
+            <div className="my-5 flex items-center justify-between gap-2 rounded-xl border border-[var(--line)] bg-inset px-4 py-3 text-xs font-semibold">
+              <span className="text-secondary">Base Sepolia USDC</span>
               <ArrowRight className="size-3 text-[var(--muted)]" />
               <span className="text-[var(--muted)]">CCTP Burn</span>
               <ArrowRight className="size-3 text-[var(--muted)]" />
@@ -103,14 +103,14 @@ export function CctpBridgePanel() {
                 type="button"
                 onClick={() => { reset(); void bridge(amount); }}
                 disabled={busy || !amount || Number(amount) <= 0}
-                className="neo-button flex flex-1 items-center justify-center gap-2 rounded-xl bg-[var(--primary)] px-4 py-3 text-sm text-black disabled:cursor-not-allowed disabled:opacity-40"
+                className="neo-button flex flex-1 items-center justify-center gap-2 rounded-xl bg-[var(--primary)] px-4 py-3 text-sm text-on-primary enabled:hover:bg-[var(--primary-strong)] disabled:cursor-not-allowed disabled:opacity-40"
               >
                 {busy ? <Loader2 className="size-4 animate-spin" /> : <Zap className="size-4" />}
                 {busy ? STATUS_LABELS[status] : "Bridge via CCTP"}
               </button>
               {status === "completed" || status === "failed" ? (
                 <button type="button" onClick={reset}
-                  className="rounded-xl border border-[var(--line)] px-4 py-3 text-sm font-semibold text-white hover:border-[var(--primary)]">
+                  className="rounded-xl border border-[var(--line)] px-4 py-3 text-sm font-semibold text-foreground hover:border-[var(--primary)]">
                   Reset
                 </button>
               ) : null}

@@ -19,7 +19,7 @@ export default function AppPage() {
                     <Zap className="w-4 h-4" />
                     <span>LIVE INTENT DEMO</span>
                 </div>
-                <h1 className="mb-4 text-5xl font-bold tracking-tight text-white md:text-7xl">
+                <h1 className="mb-4 text-5xl font-bold tracking-tight text-foreground md:text-7xl">
                     Counter <span className="text-[var(--primary)]">intents</span>
                 </h1>
                 <p className="text-lg leading-relaxed text-[var(--muted)] md:text-xl">
@@ -43,7 +43,7 @@ export default function AppPage() {
                                     {item.step}
                                 </div>
                                 <div className="text-center">
-                                    <p className="font-bold text-sm text-white">{item.label}</p>
+                                    <p className="font-bold text-sm text-foreground">{item.label}</p>
                                     <p className="text-xs text-[var(--muted)]">{item.chain}</p>
                                 </div>
                             </div>

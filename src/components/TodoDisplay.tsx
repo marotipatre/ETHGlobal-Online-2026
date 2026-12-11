@@ -42,11 +42,11 @@ export function TodoDisplay() {
     <div className="neo-card p-6 md:p-8">
       <div className="flex items-center justify-between mb-6">
         <div className="flex items-center gap-3">
-          <div className="grid size-11 place-items-center rounded-xl bg-[var(--primary)] text-[#0b100c]">
+          <div className="grid size-11 place-items-center rounded-xl bg-[var(--primary)] text-on-primary">
             <CheckCircle2 className="size-5" />
           </div>
           <div>
-            <h3 className="text-xl font-bold text-white">Todo list</h3>
+            <h3 className="text-xl font-bold text-foreground">Todo list</h3>
             <p className="text-sm text-[var(--muted)]">Live state on Arc Testnet</p>
           </div>
         </div>
@@ -61,8 +61,8 @@ export function TodoDisplay() {
       </div>
 
       {mounted && !wallet.isConnected && (
-        <div className="mb-4 rounded-lg border border-yellow-300/30 bg-yellow-300/10 p-4">
-          <p className="flex items-center gap-2 text-sm font-bold text-yellow-200">
+        <div className="mb-4 rounded-lg border status-pending p-4">
+          <p className="flex items-center gap-2 text-sm font-bold">
             <AlertCircle className="w-4 h-4" />
             Connect wallet to toggle or delete todos
           </p>
@@ -70,14 +70,14 @@ export function TodoDisplay() {
       )}
 
       {mounted && wallet.isConnected && !wallet.isOnSupportedSource && (
-        <div className="mb-4 rounded-lg border border-yellow-300/30 bg-yellow-300/10 p-4">
-          <p className="text-sm font-bold text-yellow-200">
+        <div className="mb-4 rounded-lg border status-pending p-4">
+          <p className="text-sm font-bold">
             Choose a configured source network to toggle or delete todos
           </p>
         </div>
       )}
 
-      {mounted && wallet.isConnected && wallet.isOnSupportedSource && !relayerOnline && <p className="mb-4 rounded-lg border border-yellow-300/30 bg-yellow-300/10 p-4 text-sm text-yellow-200">The relayer is offline. Toggle and delete are paused until it resumes.</p>}
+      {mounted && wallet.isConnected && wallet.isOnSupportedSource && !relayerOnline && <p className="mb-4 rounded-lg border status-pending p-4 text-sm">The relayer is offline. Toggle and delete are paused until it resumes.</p>}
 
       {error ? (
         <div className="rounded-lg border border-[var(--danger)]/40 bg-[var(--danger)]/10 p-4">
@@ -87,12 +87,12 @@ export function TodoDisplay() {
         <div className="space-y-3">
           {!mounted || isLoading ? (
             <div className="text-center py-8">
-              <Loader2 className="w-6 h-6 animate-spin mx-auto mb-2 text-black/40" />
+              <Loader2 className="w-6 h-6 animate-spin mx-auto mb-2 text-muted" />
               <p className="text-[var(--muted)]">Loading todos...</p>
             </div>
           ) : todos.length === 0 ? (
             <div className="rounded-lg border border-dashed border-[var(--line)] py-8 text-center">
-              <CheckCircle2 className="mx-auto mb-3 size-12 text-white/20" />
+              <CheckCircle2 className="mx-auto mb-3 size-12 text-primary/55" />
               <p className="font-medium text-[var(--muted)]">No todos yet. Add one to get started!</p>
             </div>
           ) : (
@@ -101,7 +101,7 @@ export function TodoDisplay() {
                 key={todo.id.toString()}
                 className={`flex items-center gap-3 rounded-lg border border-[var(--line)] p-4 transition-all hover:border-[var(--primary)] ${
                   todo.completed 
-                    ? "bg-white/5 opacity-75" 
+                    ? "bg-primary/5"
                     : "bg-[var(--surface-soft)]"
                 }`}
               >
@@ -112,13 +112,13 @@ export function TodoDisplay() {
                   title={todo.completed ? "Mark as incomplete" : "Mark as complete"}
                 >
                   {todo.completed ? (
-                    <CheckCircle2 className="w-5 h-5 text-green-600" />
+                    <CheckCircle2 className="w-5 h-5 text-success" />
                   ) : (
-                    <Circle className="w-5 h-5 text-black/40" />
+                    <Circle className="w-5 h-5 text-muted" />
                   )}
                 </button>
                 <span
-                  className={`flex-1 break-words font-medium text-white ${
+                  className={`flex-1 break-words font-medium text-foreground ${
                     todo.completed ? "text-[var(--muted)] line-through" : ""
                   }`}
                 >
@@ -130,7 +130,7 @@ export function TodoDisplay() {
                   className="shrink-0 rounded-lg border border-[var(--danger)]/50 bg-[var(--danger)]/10 p-2 transition-colors hover:bg-[var(--danger)]/20 disabled:cursor-not-allowed disabled:opacity-50"
                   title="Delete todo"
                 >
-                  <Trash2 className="w-4 h-4 text-red-600" />
+                  <Trash2 className="w-4 h-4 text-danger" />
                 </button>
               </div>
             ))

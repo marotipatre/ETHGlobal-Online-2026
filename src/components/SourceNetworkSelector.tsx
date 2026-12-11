@@ -16,7 +16,7 @@ export function SourceNetworkSelector() {
       <div className="flex flex-wrap gap-2">
         {sourceNetworks.map(({ chain, gateway }) => (
           <button key={chain.id} type="button" disabled={!gateway || !isConnected || isPending} onClick={() => switchChain({ chainId: chain.id })}
-            className={`rounded-lg border px-3 py-2 text-sm font-semibold disabled:cursor-not-allowed ${chainId === chain.id && gateway ? "border-[var(--primary)] bg-[var(--primary)]/15 text-[var(--primary)]" : gateway ? "border-[var(--line)] text-white hover:border-[var(--primary)]" : "border-[var(--line)] text-[var(--muted)] opacity-50"}`}
+            className={`rounded-lg border px-3 py-2 text-sm font-semibold disabled:cursor-not-allowed ${chainId === chain.id && gateway ? "border-primary bg-primary/10 text-primary" : gateway ? "border-control-line text-foreground hover:border-primary hover:bg-primary/5" : "border-[var(--line)] text-[var(--muted)] opacity-50"}`}
             title={gateway ? `Switch to ${chain.name}` : `${chain.name} gateway has not been deployed/configured`}>
             {chain.name}{!gateway && <span className="ml-1 text-xs font-normal">· setup needed</span>}
           </button>

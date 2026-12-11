@@ -5,7 +5,7 @@ import Providers from "@/components/Providers";
 import Navbar from "@/components/Navbar";
 
 const spaceGrotesk = Space_Grotesk({
-  variable: "--font-heading",
+  variable: "--font-display",
   subsets: ["latin"],
   weight: ["300", "400", "500", "700"],
 });

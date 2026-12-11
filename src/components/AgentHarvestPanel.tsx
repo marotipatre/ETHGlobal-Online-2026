@@ -61,8 +61,8 @@ export function AgentHarvestPanel() {
     <div className="neo-card overflow-hidden">
       <div className="border-b border-[var(--line)] bg-[var(--tertiary)]/5 px-6 py-4">
         <div className="flex items-center gap-2">
-          <span className="rounded-full bg-[var(--tertiary)] px-2 py-0.5 text-[10px] font-bold text-black">AGENT</span>
-          <p className="text-sm font-bold text-white">Auto-Harvest Agent</p>
+          <span className="rounded-full bg-accent px-2 py-0.5 text-[10px] font-bold text-tertiary">AGENT</span>
+          <p className="text-sm font-bold text-foreground">Auto-Harvest Agent</p>
         </div>
         <p className="mt-1 text-xs text-[var(--muted)]">
           Autonomous agent that monitors your vault yield and triggers harvestFor() when claimable USDC exceeds the $0.01 threshold. Demonstrates agentic DeFi on Arc.
@@ -78,11 +78,11 @@ export function AgentHarvestPanel() {
             {state && (
               <div className="mb-5 space-y-3">
                 <div className="grid grid-cols-2 gap-3">
-                  <div className="rounded-xl border border-[var(--line)] bg-black/20 p-3">
+                  <div className="rounded-xl border border-[var(--line)] bg-inset p-3">
                     <p className="text-xs text-[var(--muted)]">Claimable yield</p>
-                    <p className="mt-1 text-lg font-bold text-white">${usd(state.claimable)}</p>
+                    <p className="mt-1 text-lg font-bold text-foreground">${usd(state.claimable)}</p>
                   </div>
-                  <div className="rounded-xl border border-[var(--line)] bg-black/20 p-3">
+                  <div className="rounded-xl border border-[var(--line)] bg-inset p-3">
                     <p className="text-xs text-[var(--muted)]">Harvest threshold</p>
                     <p className="mt-1 text-lg font-bold text-[var(--primary)]">${usd(state.threshold)}</p>
                   </div>
@@ -91,11 +91,11 @@ export function AgentHarvestPanel() {
                 {/* Decision */}
                 <div className={`flex items-center gap-3 rounded-xl border p-4 ${
                   state.shouldHarvest ? "border-[var(--primary)]/40 bg-[var(--primary)]/5" :
-                  "border-[var(--line)] bg-black/20"
+                  "border-[var(--line)] bg-inset"
                 }`}>
                   <Bot className={`size-5 shrink-0 ${state.shouldHarvest ? "text-[var(--primary)]" : "text-[var(--muted)]"}`} />
                   <div>
-                    <p className="text-sm font-bold text-white">Agent decision</p>
+                    <p className="text-sm font-bold text-foreground">Agent decision</p>
                     <p className="text-xs text-[var(--muted)]">{REASON_LABELS[state.reason] || state.reason}</p>
                   </div>
                   {state.shouldHarvest ? (
@@ -132,13 +132,13 @@ export function AgentHarvestPanel() {
             {/* Controls */}
             <div className="flex flex-wrap gap-2">
               <button type="button" onClick={() => void check()} disabled={loading}
-                className="neo-button flex items-center gap-2 rounded-xl border border-[var(--line)] px-4 py-2.5 text-sm font-semibold text-white hover:border-[var(--primary)] disabled:opacity-40">
+                className="neo-button flex items-center gap-2 rounded-xl border border-[var(--line)] px-4 py-2.5 text-sm font-semibold text-foreground hover:border-[var(--primary)] disabled:opacity-40">
                 {loading ? <Loader2 className="size-4 animate-spin" /> : <RefreshCw className="size-4" />}
                 Check now
               </button>
               <button type="button" onClick={() => setAutoRun((v) => !v)}
                 className={`neo-button flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold ${
-                  autoRun ? "bg-[var(--primary)] text-black" : "border border-[var(--line)] text-white hover:border-[var(--primary)]"
+                  autoRun ? "bg-[var(--primary)] text-on-primary" : "border border-[var(--line)] text-foreground hover:border-[var(--primary)]"
                 }`}>
                 <Bot className="size-4" />
                 {autoRun ? "Agent running (30s)" : "Start auto-agent"}
@@ -146,7 +146,7 @@ export function AgentHarvestPanel() {
             </div>
 
             <p className="mt-4 text-xs text-[var(--muted)]">
-              The agent reads vault state and evaluates the harvest condition. With <code className="rounded bg-white/5 px-1">AGENT_PRIVATE_KEY</code> set server-side, it executes autonomously via ArcExecutor. Without it, it reports the decision only.
+              The agent reads vault state and evaluates the harvest condition. With <code className="rounded bg-primary/5 px-1">AGENT_PRIVATE_KEY</code> set server-side, it executes autonomously via ArcExecutor. Without it, it reports the decision only.
             </p>
           </>
         )}

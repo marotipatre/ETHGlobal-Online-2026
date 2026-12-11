@@ -23,8 +23,8 @@ const circleStack = [
   {
     name: "Circle CCTP",
     tag: "CROSS-CHAIN TRANSFER",
-    color: "text-blue-300",
-    border: "border-blue-300/30",
+    color: "text-secondary",
+    border: "border-secondary/30",
     desc: "Circle's Cross-Chain Transfer Protocol. Burns USDC on Base Sepolia via TokenMessenger and mints natively on Arc — no wrapped tokens, no liquidity pools.",
     link: "https://developers.circle.com/stablecoins/cctp-getting-started",
     code: "TokenMessenger.depositForBurn(\n  amount, ARC_DOMAIN=9,\n  mintRecipient, burnToken\n)",
@@ -97,7 +97,7 @@ export default function SDKPage() {
   return (
     <div className="mx-auto max-w-6xl py-10 md:py-16">
       <p className="text-xs font-bold tracking-[.14em] text-[var(--primary)]">CIRCLE DEVELOPER STACK</p>
-      <h1 className="mt-4 text-5xl font-bold text-white md:text-6xl">Built with Circle.</h1>
+      <h1 className="mt-4 text-5xl font-bold text-foreground md:text-6xl">Built with Circle.</h1>
       <p className="mt-5 max-w-2xl text-lg text-[var(--muted)]">
         ArcFlow uses Arc, USDC, CCTP, Paymaster, and the Agent Stack — Circle&apos;s full developer suite for stablecoin-native DeFi.
       </p>
@@ -109,14 +109,14 @@ export default function SDKPage() {
             <div className="flex items-start justify-between gap-2">
               <div>
                 <span className={`text-[10px] font-bold tracking-[.14em] ${item.color}`}>{item.tag}</span>
-                <h3 className="mt-1 text-lg font-bold text-white">{item.name}</h3>
+                <h3 className="mt-1 text-lg font-bold text-foreground">{item.name}</h3>
               </div>
               <a href={item.link} target="_blank" rel="noreferrer" className={`mt-1 ${item.color} hover:opacity-70`}>
                 <ExternalLink className="size-4" />
               </a>
             </div>
             <p className="text-sm leading-relaxed text-[var(--muted)]">{item.desc}</p>
-            <pre className="rounded-lg bg-black/40 p-3 font-mono text-xs text-[var(--primary)]/80 overflow-x-auto">{item.code}</pre>
+            <pre className="rounded-lg bg-inset p-3 font-mono text-xs text-primary overflow-x-auto">{item.code}</pre>
           </div>
         ))}
       </div>
@@ -129,9 +129,9 @@ export default function SDKPage() {
             <div key={snippet.title} className="neo-card overflow-hidden">
               <div className="flex items-center gap-2 border-b border-[var(--line)] px-5 py-3">
                 <Code2 className="size-4 text-[var(--primary)]" />
-                <p className="text-sm font-bold text-white">{snippet.title}</p>
+                <p className="text-sm font-bold text-foreground">{snippet.title}</p>
               </div>
-              <pre className="overflow-x-auto p-5 font-mono text-xs leading-relaxed text-[var(--primary)]/80">{snippet.code}</pre>
+              <pre className="overflow-x-auto p-5 font-mono text-xs leading-relaxed text-primary">{snippet.code}</pre>
             </div>
           ))}
         </div>
@@ -149,14 +149,14 @@ export default function SDKPage() {
             <a key={item.label} href={item.href} target="_blank" rel="noreferrer"
               className="remit-card flex items-center gap-3 p-4 hover:border-[var(--primary)]">
               <span className="text-[var(--primary)]">{item.icon}</span>
-              <div><p className="font-bold text-white">{item.label}</p><p className="text-xs text-[var(--muted)]">{item.desc}</p></div>
+              <div><p className="font-bold text-foreground">{item.label}</p><p className="text-xs text-[var(--muted)]">{item.desc}</p></div>
               <ExternalLink className="ml-auto size-3 text-[var(--muted)]" />
             </a>
           ) : (
             <Link key={item.label} href={item.href}
               className="remit-card flex items-center gap-3 p-4 hover:border-[var(--primary)]">
               <span className="text-[var(--primary)]">{item.icon}</span>
-              <div><p className="font-bold text-white">{item.label}</p><p className="text-xs text-[var(--muted)]">{item.desc}</p></div>
+              <div><p className="font-bold text-foreground">{item.label}</p><p className="text-xs text-[var(--muted)]">{item.desc}</p></div>
               <ArrowRight className="ml-auto size-3 text-[var(--muted)]" />
             </Link>
           )

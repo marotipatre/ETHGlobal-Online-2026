@@ -8,15 +8,15 @@ import { getSourceNetwork } from "@/config/sourceChains";
 function getStatusIcon(status: IntentStatus) {
   switch (status) {
     case "pending":
-      return <Clock className="w-4 h-4 text-yellow-600" />;
+      return <Clock className="w-4 h-4 text-pending" />;
     case "detected":
-      return <Loader2 className="w-4 h-4 text-blue-600 animate-spin" />;
+      return <Loader2 className="w-4 h-4 text-progress animate-spin" />;
     case "executing":
-      return <Loader2 className="w-4 h-4 text-blue-600 animate-spin" />;
+      return <Loader2 className="w-4 h-4 text-progress animate-spin" />;
     case "completed":
-      return <CheckCircle2 className="w-4 h-4 text-green-600" />;
+      return <CheckCircle2 className="w-4 h-4 text-success" />;
     case "failed":
-      return <XCircle className="w-4 h-4 text-red-600" />;
+      return <XCircle className="w-4 h-4 text-danger" />;
     default:
       return <Clock className="w-4 h-4" />;
   }
@@ -39,7 +39,7 @@ export function IntentHistory() {
   if (isLoadingHistory && intents.length === 0) {
     return (
       <div className="neo-card p-8">
-        <h3 className="mb-4 flex items-center gap-2 text-xl font-bold text-white">
+        <h3 className="mb-4 flex items-center gap-2 text-xl font-bold text-foreground">
           <RefreshCw className="w-5 h-5 animate-spin text-[var(--primary)]" /> Intent History
         </h3>
         <p className="py-8 text-center text-[var(--muted)]">Loading intent history...</p>
@@ -50,7 +50,7 @@ export function IntentHistory() {
   if (intents.length === 0) {
     return (
       <div className="neo-card p-8">
-        <h3 className="mb-4 text-xl font-bold text-white">Intent History</h3>
+        <h3 className="mb-4 text-xl font-bold text-foreground">Intent History</h3>
         <p className="py-8 text-center text-[var(--muted)]">No intents found. Forward an intent to see it here!</p>
       </div>
     );
@@ -58,7 +58,7 @@ export function IntentHistory() {
 
   return (
     <div className="neo-card p-6 md:p-8">
-      <h3 className="mb-6 text-xl font-bold text-white">Intent History</h3>
+      <h3 className="mb-6 text-xl font-bold text-foreground">Intent History</h3>
       <div className="overflow-hidden rounded-xl border border-[var(--line)]">
         <div className="max-h-[600px] overflow-x-auto overflow-y-auto">
           <table className="w-full border-collapse">
@@ -71,7 +71,7 @@ export function IntentHistory() {
             </thead>
             <tbody>
               {intents.map((intent) => (
-                <tr key={intent.txHash} className="border-b border-[var(--line)] transition-colors hover:bg-white/5">
+                <tr key={intent.txHash} className="border-b border-[var(--line)] transition-colors hover:bg-primary/5">
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-2">
                       {getStatusIcon(intent.status)}

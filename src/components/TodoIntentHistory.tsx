@@ -8,15 +8,15 @@ import { getSourceNetwork } from "@/config/sourceChains";
 function getStatusIcon(status: TodoIntentStatus) {
   switch (status) {
     case "pending":
-      return <Clock className="w-4 h-4 text-yellow-600" />;
+      return <Clock className="w-4 h-4 text-pending" />;
     case "detected":
-      return <Loader2 className="w-4 h-4 text-blue-600 animate-spin" />;
+      return <Loader2 className="w-4 h-4 text-progress animate-spin" />;
     case "executing":
-      return <Loader2 className="w-4 h-4 text-blue-600 animate-spin" />;
+      return <Loader2 className="w-4 h-4 text-progress animate-spin" />;
     case "completed":
-      return <CheckCircle2 className="w-4 h-4 text-green-600" />;
+      return <CheckCircle2 className="w-4 h-4 text-success" />;
     case "failed":
-      return <XCircle className="w-4 h-4 text-red-600" />;
+      return <XCircle className="w-4 h-4 text-danger" />;
     default:
       return <Clock className="w-4 h-4" />;
   }
@@ -36,11 +36,11 @@ function getStatusBadgeColor(status: TodoIntentStatus) {
 function getActionIcon(action: "add" | "toggle" | "delete" | "unknown") {
   switch (action) {
     case "add":
-      return <Plus className="w-4 h-4 text-green-600" />;
+      return <Plus className="w-4 h-4 text-success" />;
     case "toggle":
-      return <ToggleLeft className="w-4 h-4 text-blue-600" />;
+      return <ToggleLeft className="w-4 h-4 text-progress" />;
     case "delete":
-      return <Trash2 className="w-4 h-4 text-red-600" />;
+      return <Trash2 className="w-4 h-4 text-danger" />;
     default:
       return <Clock className="w-4 h-4 text-[var(--muted)]" />;
   }
@@ -61,7 +61,7 @@ export function TodoIntentHistory() {
   if (isLoadingHistory && intents.length === 0) {
     return (
       <div className="neo-card p-8">
-        <h3 className="mb-4 flex items-center gap-2 text-xl font-bold text-white">
+        <h3 className="mb-4 flex items-center gap-2 text-xl font-bold text-foreground">
           <RefreshCw className="w-5 h-5 animate-spin text-[var(--primary)]" /> Todo Intent History
         </h3>
         <p className="py-8 text-center text-[var(--muted)]">Loading intent history...</p>
@@ -72,7 +72,7 @@ export function TodoIntentHistory() {
   if (intents.length === 0) {
     return (
       <div className="neo-card p-8">
-        <h3 className="mb-4 text-xl font-bold text-white">Todo Intent History</h3>
+        <h3 className="mb-4 text-xl font-bold text-foreground">Todo Intent History</h3>
         <p className="py-8 text-center text-[var(--muted)]">No todo intents found. Add, toggle, or delete a todo to see it here!</p>
       </div>
     );
@@ -81,7 +81,7 @@ export function TodoIntentHistory() {
   return (
     <div className="neo-card p-6 md:p-8">
       <div className="mb-6 flex items-center justify-between">
-        <h3 className="text-xl font-bold text-white">Todo Intent History</h3>
+        <h3 className="text-xl font-bold text-foreground">Todo Intent History</h3>
         <span className="text-sm text-[var(--muted)]">{intents.length} intent{intents.length !== 1 ? "s" : ""}</span>
       </div>
       <div className="overflow-hidden rounded-xl border border-[var(--line)]">
@@ -96,7 +96,7 @@ export function TodoIntentHistory() {
             </thead>
             <tbody>
               {intents.map((intent) => (
-                <tr key={`${intent.txHash}-${intent.nonce}`} className="border-b border-[var(--line)] transition-colors hover:bg-white/5">
+                <tr key={`${intent.txHash}-${intent.nonce}`} className="border-b border-[var(--line)] transition-colors hover:bg-primary/5">
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-2">
                       {getActionIcon(intent.action)}

@@ -1,6 +1,6 @@
 "use client";
 
-import { getDefaultWallets, RainbowKitProvider, darkTheme } from "@rainbow-me/rainbowkit";
+import { getDefaultWallets, RainbowKitProvider, lightTheme } from "@rainbow-me/rainbowkit";
 import { WagmiProvider, createConfig, http } from "wagmi";
 import { somniaTestnet, arcTestnet } from "@/config/chains";
 import { sourceNetworks } from "@/config/sourceChains";
@@ -22,19 +22,46 @@ const config = createConfig({
   },
 });
 
+const baseWalletTheme = lightTheme({
+  accentColor: "var(--primary)",
+  accentColorForeground: "var(--on-primary)",
+  borderRadius: "large",
+  overlayBlur: "small",
+});
+
+const walletTheme = {
+  ...baseWalletTheme,
+  fonts: { body: "var(--font-body), system-ui, sans-serif" },
+  colors: {
+    ...baseWalletTheme.colors,
+    actionButtonBorder: "var(--line)",
+    actionButtonBorderMobile: "var(--line)",
+    actionButtonSecondaryBackground: "var(--surface-soft)",
+    closeButton: "var(--muted)",
+    closeButtonBackground: "var(--surface-soft)",
+    connectionIndicator: "var(--success)",
+    error: "var(--danger)",
+    generalBorder: "var(--line)",
+    generalBorderDim: "var(--line)",
+    menuItemBackground: "var(--surface-soft)",
+    modalBackdrop: "color-mix(in oklab, var(--night) 45%, transparent)",
+    modalBackground: "var(--surface)",
+    modalBorder: "var(--line)",
+    modalText: "var(--foreground)",
+    modalTextDim: "var(--muted)",
+    modalTextSecondary: "var(--muted)",
+    profileAction: "var(--surface)",
+    profileActionHover: "var(--surface-soft)",
+    profileForeground: "var(--surface-raised)",
+    selectedOptionBorder: "var(--control-line)",
+    standby: "var(--pending)",
+  },
+};
+
 export function RainbowKitWrapper({ children }: { children: ReactNode }) {
   return (
     <WagmiProvider config={config}>
-      <RainbowKitProvider
-        theme={darkTheme({
-          accentColor: "#c9ff3d",
-          accentColorForeground: "#0b100c",
-          borderRadius: "large",
-          fontStack: "system",
-          overlayBlur: "small",
-        })}
-        initialChain={somniaTestnet}
-      >
+      <RainbowKitProvider theme={walletTheme} initialChain={somniaTestnet}>
         {children}
       </RainbowKitProvider>
     </WagmiProvider>

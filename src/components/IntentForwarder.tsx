@@ -23,11 +23,11 @@ export function IntentForwarder() {
   return (
     <div className="neo-card p-6 md:p-8">
       <div className="flex items-center gap-3 mb-6">
-        <div className="grid size-11 place-items-center rounded-xl bg-[var(--secondary)] text-[#0b100c]">
+        <div className="grid size-11 place-items-center rounded-xl bg-[var(--secondary)] text-on-primary">
           <Zap className="size-5" />
         </div>
         <div>
-          <h3 className="text-xl font-bold text-white">Forward intent</h3>
+          <h3 className="text-xl font-bold text-foreground">Forward intent</h3>
           <p className="text-sm text-[var(--muted)]">
             Sign on {source?.chain.name || "a configured source network"}, execute on Arc
           </p>
@@ -35,15 +35,15 @@ export function IntentForwarder() {
       </div>
 
       {!wallet.isConnected ? (
-        <div className="mb-4 rounded-lg border border-yellow-300/30 bg-yellow-300/10 p-4">
-          <p className="flex items-center gap-2 font-bold text-yellow-200">
+        <div className="mb-4 rounded-lg border status-pending p-4">
+          <p className="flex items-center gap-2 font-bold">
             <AlertCircle className="w-4 h-4" />
             Connect your wallet to forward intents
           </p>
         </div>
       ) : !isOnCorrectNetwork ? (
-        <div className="mb-4 rounded-lg border border-yellow-300/30 bg-yellow-300/10 p-4">
-          <p className="font-bold text-yellow-200">
+        <div className="mb-4 rounded-lg border status-pending p-4">
+          <p className="font-bold">
             Choose a configured source network above to forward an intent.
           </p>
         </div>
@@ -55,13 +55,13 @@ export function IntentForwarder() {
         </div>
       )}
 
-      {wallet.isConnected && isOnCorrectNetwork && !relayerOnline && <p className="mb-4 rounded-lg border border-yellow-300/30 bg-yellow-300/10 p-4 text-sm text-yellow-200">The relayer is offline or not monitoring this network. Start the relayer before submitting an intent.</p>}
+      {wallet.isConnected && isOnCorrectNetwork && !relayerOnline && <p className="mb-4 rounded-lg border status-pending p-4 text-sm">The relayer is offline or not monitoring this network. Start the relayer before submitting an intent.</p>}
 
       <Button
         onClick={handleForward}
         disabled={!wallet.isConnected || isForwarding || !isOnCorrectNetwork || !relayerOnline}
         size="lg"
-        className="w-full shadow-[0_0_24px_#c9ff3d26] disabled:cursor-not-allowed"
+        className="w-full disabled:cursor-not-allowed"
       >
         {isForwarding ? (
           <>
@@ -76,7 +76,7 @@ export function IntentForwarder() {
         )}
       </Button>
 
-      <div className="mt-6 rounded-lg border border-[var(--line)] bg-black/20 p-4">
+      <div className="mt-6 rounded-lg border border-[var(--line)] bg-inset p-4">
         <p className="text-sm font-bold text-[var(--primary)]">
           💡 This will:
         </p>

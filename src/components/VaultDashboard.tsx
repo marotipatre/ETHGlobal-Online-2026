@@ -310,7 +310,7 @@ export function VaultDashboard() {
           <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-[var(--primary)]/30 bg-[var(--primary)]/10 px-3 py-1.5 text-xs font-bold tracking-[.14em] text-[var(--primary)]">
             <CircleDollarSign className="size-4" /> FLAGSHIP DEMO · ARC TESTNET
           </p>
-          <h1 className="text-5xl font-bold leading-none tracking-tight text-white md:text-7xl">
+          <h1 className="text-5xl font-bold leading-none tracking-tight text-foreground md:text-7xl">
             A vault that <span className="text-[var(--primary)]">listens.</span>
           </h1>
           <p className="mt-5 max-w-2xl text-lg text-[var(--muted)]">
@@ -339,7 +339,7 @@ export function VaultDashboard() {
             <p className="text-xs font-bold uppercase tracking-[.13em] text-[var(--muted)]">
               {String(label)}
             </p>
-            <p className="mt-4 text-3xl font-bold text-white">
+            <p className="mt-4 break-words text-3xl font-bold text-foreground tabular-nums">
               ${usd(value as bigint)}
             </p>
             <p className="mt-2 text-xs text-[var(--muted)]">{String(sub)}</p>
@@ -355,7 +355,7 @@ export function VaultDashboard() {
                 <p className="text-xs font-bold tracking-[.14em] text-[var(--primary)]">
                   01 / BACK THE INTENT
                 </p>
-                <h2 className="mt-2 text-2xl font-bold text-white">
+                <h2 className="mt-2 text-2xl font-bold text-foreground">
                   Fund on Arc first
                 </h2>
               </div>
@@ -367,13 +367,13 @@ export function VaultDashboard() {
               or minted.
             </p>
             <div className="mt-5 grid gap-3 sm:grid-cols-2">
-              <div className="rounded-xl border border-[var(--line)] bg-black/20 p-4">
+              <div className="rounded-xl border border-[var(--line)] bg-inset p-4">
                 <p className="text-xs text-[var(--muted)]">Your Arc wallet</p>
-                <p className="mt-1 font-bold text-white">
+                <p className="mt-1 font-bold text-foreground">
                   ${usd(snapshot.wallet)} USDC
                 </p>
               </div>
-              <div className="rounded-xl border border-[var(--line)] bg-black/20 p-4">
+              <div className="rounded-xl border border-[var(--line)] bg-inset p-4">
                 <p className="text-xs text-[var(--muted)]">Vault backing</p>
                 <p
                   className={`mt-1 font-bold ${
@@ -398,7 +398,7 @@ export function VaultDashboard() {
                   !configured ||
                   snapshot.paused
                 }
-                className="neo-button rounded-xl bg-[var(--primary)] px-5 py-3 text-sm text-black disabled:cursor-not-allowed disabled:opacity-40"
+                className="neo-button rounded-xl bg-[var(--primary)] px-5 py-3 text-sm text-on-primary enabled:hover:bg-[var(--primary-strong)] disabled:cursor-not-allowed disabled:opacity-40"
               >
                 {busy ? "Confirming on Arc…" : `Approve & fund $${usd(units)}`}
               </button>
@@ -408,7 +408,7 @@ export function VaultDashboard() {
                 disabled={
                   !isConnected || snapshot.pending === BigInt(0) || busy
                 }
-                className="rounded-xl border border-[var(--line)] px-4 py-3 text-sm font-semibold text-white disabled:opacity-40"
+                className="rounded-xl border border-[var(--line)] px-4 py-3 text-sm font-semibold text-foreground enabled:border-control-line enabled:hover:border-primary disabled:opacity-40"
               >
                 Reclaim pending
               </button>
@@ -438,14 +438,14 @@ export function VaultDashboard() {
           <p className="text-xs font-bold tracking-[.14em] text-[var(--primary)]">
             02 / SEND THE INSTRUCTION
           </p>
-          <h2 className="mt-2 text-2xl font-bold text-white">
+          <h2 className="mt-2 text-2xl font-bold text-foreground">
             Manage from any source
           </h2>
           <p className="mt-3 text-sm text-[var(--muted)]">
             After funding, switch to Somnia, Base Sepolia, or Monad and send an
             intent. The relayer executes it on Arc.
           </p>
-          <div className="mt-6 flex rounded-xl border border-[var(--line)] bg-black/20 p-1">
+          <div className="mt-6 flex rounded-xl border border-[var(--line)] bg-inset p-1">
             {(["deposit", "withdraw", "harvest"] as const).map((value) => (
               <button
                 key={value}
@@ -453,8 +453,8 @@ export function VaultDashboard() {
                 onClick={() => setTab(value)}
                 className={`flex-1 rounded-lg px-2 py-2 text-sm font-bold capitalize ${
                   tab === value
-                    ? "bg-[var(--primary)] text-black"
-                    : "text-[var(--muted)] hover:text-white"
+                    ? "bg-[var(--primary)] text-on-primary"
+                    : "text-[var(--muted)] hover:text-foreground"
                 }`}
               >
                 {value}
@@ -474,16 +474,16 @@ export function VaultDashboard() {
               />
             </label>
           ) : (
-            <div className="mt-6 rounded-xl border border-[var(--line)] bg-black/20 p-4">
+            <div className="mt-6 rounded-xl border border-[var(--line)] bg-inset p-4">
               <p className="text-xs text-[var(--muted)]">
                 Available sponsor-funded yield
               </p>
-              <p className="mt-1 text-2xl font-bold text-white">
+              <p className="mt-1 text-2xl font-bold text-foreground">
                 ${usd(snapshot.claimable)}
               </p>
             </div>
           )}
-          <div className="mt-5 rounded-xl border border-[var(--line)] bg-black/20 p-4 text-sm text-[var(--muted)]">
+          <div className="mt-5 rounded-xl border border-[var(--line)] bg-inset p-4 text-sm text-[var(--muted)]">
             {tab === "deposit"
               ? `Available to deposit: $${usd(snapshot.pending)} pending on Arc`
               : tab === "withdraw"
@@ -496,7 +496,7 @@ export function VaultDashboard() {
             type="button"
             onClick={submit}
             disabled={!canSubmit}
-            className="neo-button mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--primary)] px-5 py-4 text-sm text-black disabled:cursor-not-allowed disabled:opacity-40"
+            className="neo-button mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--primary)] px-5 py-4 text-sm text-on-primary enabled:hover:bg-[var(--primary-strong)] disabled:cursor-not-allowed disabled:opacity-40"
           >
             {flow.isForwarding ? (
               <Loader2 className="size-4 animate-spin" />
@@ -532,8 +532,8 @@ export function VaultDashboard() {
         <div
           className={`mb-6 rounded-xl border p-4 text-sm ${
             localError
-              ? "border-[var(--danger)]/40 text-[var(--danger)]"
-              : "border-[var(--success)]/40 text-[var(--success)]"
+              ? "status-failed"
+              : "status-completed"
           }`}
         >
           {localError || notice}
@@ -546,7 +546,7 @@ export function VaultDashboard() {
             <p className="text-xs font-bold tracking-[.14em] text-[var(--primary)]">
               03 / WATCH IT LAND
             </p>
-            <h2 className="mt-2 text-2xl font-bold text-white">
+            <h2 className="mt-2 text-2xl font-bold text-foreground">
               Live execution
             </h2>
           </div>
@@ -563,9 +563,9 @@ export function VaultDashboard() {
             {flow.intents.slice(0, 5).map((item) => (
               <div
                 key={`${item.sourceChainId}:${item.txHash}`}
-                className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[var(--line)] bg-black/20 px-4 py-3 text-sm"
+                className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[var(--line)] bg-inset px-4 py-3 text-sm"
               >
-                <span className="capitalize text-white">
+                <span className="capitalize text-foreground">
                   {item.action || "vault intent"}
                 </span>
                 <span
@@ -574,7 +574,7 @@ export function VaultDashboard() {
                       ? "text-[var(--success)]"
                       : item.status === "failed"
                       ? "text-[var(--danger)]"
-                      : "text-yellow-200"
+                      : "text-pending"
                   }
                 >
                   {item.status}

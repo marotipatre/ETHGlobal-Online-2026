@@ -19,10 +19,10 @@ export function Button({
         "inline-flex items-center justify-center neo-button disabled:opacity-50 disabled:cursor-not-allowed";
 
     const variants = {
-        primary: "bg-[var(--primary)] text-[#0b100c] hover:bg-[var(--primary-strong)]",
-        secondary: "border-[var(--line)] bg-[var(--surface-soft)] text-white hover:border-[var(--primary)] hover:bg-white/10",
-        accent: "bg-[var(--accent)] text-[#0b100c] hover:bg-[var(--primary)]",
-        tertiary: "bg-[var(--tertiary)] text-[#0b100c] hover:brightness-110",
+        primary: "bg-[var(--primary)] text-on-primary hover:bg-[var(--primary-strong)]",
+        secondary: "border-control-line bg-card-bg text-primary hover:border-primary hover:bg-primary/5",
+        accent: "bg-accent text-foreground hover:bg-accent/75",
+        tertiary: "bg-tertiary text-on-primary hover:bg-tertiary/90",
     };
 
     const sizes = {
